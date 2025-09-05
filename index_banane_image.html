@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Banane Flambée — Sélection Officielle</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --panel: #0f1730;
+    --panel-2: #121a35;
+    --ink: #f7f7f7;
+    --accent: #ffd54a;
+    --accent-2: #ff9f1c;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    height: 100%;
+    margin: 0;
+    background: radial-gradient(1200px 800px at 50% 10%, #1a2242, var(--bg));
+    color: var(--ink);
+    font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  }
+  .page {
+    display: grid;
+    grid-template-rows: min(62vh, 520px) auto;
+    min-height: 100%;
+  }
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background:
+      radial-gradient(1200px 800px at 50% -10%, rgba(255,213,74,.1), rgba(0,0,0,0)),
+      linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0));
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(2px 2px at 10% 20%, rgba(255,255,255,.35), rgba(255,255,255,0)),
+      radial-gradient(1px 1px at 70% 10%, rgba(255,255,255,.3), rgba(255,255,255,0)),
+      radial-gradient(1.5px 1.5px at 80% 80%, rgba(255,255,255,.25), rgba(255,255,255,0)),
+      radial-gradient(2px 2px at 30% 70%, rgba(255,255,255,.2), rgba(255,255,255,0)),
+      radial-gradient(1px 1px at 50% 50%, rgba(255,255,255,.2), rgba(255,255,255,0));
+    animation: twinkle 6s linear infinite;
+    opacity: .7;
+  }
+  @keyframes twinkle {
+    0%,100% { transform: translateY(0) }
+    50% { transform: translateY(-8px) }
+  }
+
+  .banana-wrap {
+    position: relative;
+    z-index: 2;
+    width: min(420px, 80vw);
+    display: grid;
+    place-items: center;
+    filter: drop-shadow(0 15px 40px rgba(0,0,0,.45));
+  }
+
+  .banana-wrap img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    animation: floaty 4.2s ease-in-out infinite;
+  }
+  @keyframes floaty { 0%,100%{ transform: translateY(0px) } 50%{ transform: translateY(-12px) } }
+
+  canvas#fx { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+
+  .controls {
+    position: absolute;
+    bottom: 14px;
+    display: flex;
+    gap: 10px;
+    z-index: 3;
+  }
+  .btn {
+    appearance: none;
+    border: 1px solid rgba(255,255,255,.22);
+    background: rgba(255,255,255,.07);
+    color: var(--ink);
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .btn:hover { background: rgba(255,255,255,.12); }
+
+  .message {
+    display: grid;
+    place-items: center;
+    padding: clamp(16px, 4vw, 36px);
+    background: linear-gradient(180deg, var(--panel), var(--panel-2));
+  }
+  .card {
+    width: min(980px, 96vw);
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 24px;
+    padding: clamp(16px, 4vw, 32px);
+    display: grid;
+    gap: 12px;
+    text-align: center;
+    box-shadow: 0 10px 32px rgba(0,0,0,.35), inset 0 0 80px rgba(255,213,74,.05);
+  }
+  h1.title {
+    margin: 0 0 4px 0;
+    font-size: clamp(24px, 3.2vw, 40px);
+    letter-spacing: .2px;
+  }
+  .msg {
+    font-size: clamp(14px, 1.6vw, 18px);
+    line-height: 1.55;
+  }
+  .email {
+    display: inline-block;
+    margin-top: 6px;
+    font-weight: 800;
+    font-size: clamp(16px, 2vw, 22px);
+    color: #ffe48a;
+    text-shadow: 0 1px 0 rgba(0,0,0,.35);
+  }
+  .serpentine {
+    position: absolute;
+    width: 6px;
+    height: 120px;
+    border-radius: 4px;
+    background: linear-gradient(var(--accent), var(--accent-2));
+    opacity: .9;
+    animation: spiral 1.4s ease-out forwards;
+    box-shadow: 0 0 12px rgba(255, 159, 28, .7);
+    z-index: 2;
+  }
+  @keyframes spiral {
+    0%   { transform: translate(0,0) rotate(0deg) scaleY(0); opacity: 1; }
+    60%  { transform: translate(60px, -120px) rotate(300deg) scaleY(1); opacity: .95; }
+    100% { transform: translate(120px, -260px) rotate(540deg) scaleY(1); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero" id="hero">
+      <div class="stars"></div>
+      <canvas id="fx"></canvas>
+
+      <div class="banana-wrap" id="bananaWrap">
+        <img src="Banane_dansante.png" alt="Banane dansante" />
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="btnConfetti">Serpentins 🎊</button>
+        <button class="btn" id="btnFireworks">Feux d'artifice 🎆</button>
+      </div>
+    </section>
+
+    <section class="message">
+      <div class="card">
+        <h1 class="title">🎉 BRAVO&nbsp;!!!! 🎉</h1>
+        <p class="msg">
+          tu as l'immense honneur d'être sélectionnée par <strong>la banane</strong> pour reprendre le flambeau.<br/>
+          mais ne t'inquiète pas, tu ne seras pas seul...<br/>
+          pour rencontrer ton binôme, tu pourras le contacter à l'adresse suivante :
+        </p>
+        <div class="email">bananaflambeeteam2026@gmail.com</div>
+      </div>
+    </section>
+  </div>
+
+<script>
+(function(){
+  const hero = document.getElementById('hero');
+  const canvas = document.getElementById('fx');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [], rockets = [];
+
+  function resize(){
+    const r = hero.getBoundingClientRect();
+    W = canvas.width  = Math.floor(r.width);
+    H = canvas.height = Math.floor(r.height);
+  }
+  window.addEventListener('resize', resize, { passive: true });
+  resize();
+
+  function rand(min, max){ return Math.random() * (max - min) + min; }
+  function hsv2rgb(h, s, v){
+    let f = (n, k = (n + h / 60) % 6) => v - v*s*Math.max(Math.min(k,4 - k, 1), 0);
+    return [f(5), f(3), f(1)];
+  }
+
+  class Particle {
+    constructor(x, y, vx, vy, life, type='confetti') {
+      this.x = x; this.y = y;
+      this.vx = vx; this.vy = vy;
+      this.life = life; this.age = 0;
+      this.type = type;
+      this.size = type === 'confetti' ? rand(2,5) : rand(1.5,3);
+      this.hue = rand(0, 360);
+      this.spin = rand(-0.2, 0.2);
+      this.angle = rand(0, Math.PI*2);
+      this.gravity = type === 'confetti' ? 0.06 : 0.02;
+      this.drag = 0.996;
+      this.alpha = 1;
+    }
+    step(dt){
+      this.age += dt;
+      this.vx *= this.drag;
+      this.vy = this.vy * this.drag + this.gravity;
+      this.x  += this.vx;
+      this.y  += this.vy;
+      this.angle += this.spin;
+      this.alpha = Math.max(0, 1 - this.age / this.life);
+      return this.age < this.life && this.y < H + 40 && this.x > -40 && this.x < W + 40;
+    }
+    draw(ctx){
+      if(this.type === 'confetti'){
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.angle);
+        let [r,g,b] = hsv2rgb(this.hue, 0.8, 1).map(v=>Math.floor(v*255));
+        ctx.fillStyle = `rgba(${r},${g},${b},${this.alpha})`;
+        ctx.fillRect(-this.size, -this.size*0.5, this.size*2, this.size);
+        ctx.restore();
+      } else {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
+        let [r,g,b] = hsv2rgb(this.hue, 1, 1).map(v=>Math.floor(v*255));
+        ctx.fillStyle = `rgba(${r},${g},${b},${this.alpha})`;
+        ctx.fill();
+      }
+    }
+  }
+
+  function burstConfetti(x, y, count=120){
+    for(let i=0;i<count;i++){
+      const angle = rand(0, Math.PI*2);
+      const speed = rand(1, 5.5);
+      particles.push(new Particle(x, y, Math.cos(angle)*speed, Math.sin(angle)*speed - rand(2,5), rand(1.2, 2.2), 'confetti'));
+    }
+    spawnSerpentines();
+  }
+
+  class Rocket {
+    constructor(x){
+      this.x = x;
+      this.y = H;
+      this.vx = rand(-1,1);
+      this.vy = rand(-10.5, -13.5);
+      this.hue = rand(0, 360);
+      this.exploded = false;
+    }
+    step(dt){
+      this.x += this.vx;
+      this.y += this.vy;
+      this.vy += 0.12;
+      if(this.vy > -1 && !this.exploded){
+        this.exploded = true;
+        explode(this.x, this.y, this.hue);
+      }
+      return this.y < H + 20 && !(this.exploded && Math.random() < 0.002);
+    }
+    draw(ctx){
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, 2, 0, Math.PI*2);
+      let [r,g,b] = hsv2rgb(this.hue, 1, 1).map(v=>Math.floor(v*255));
+      ctx.fillStyle = `rgb(${r},${g},${b})`;
+      ctx.fill();
+    }
+  }
+
+  function explode(x, y, baseHue){
+    const count = 160;
+    for(let i=0;i<count;i++){
+      const angle = rand(0, Math.PI*2);
+      const speed = rand(1.5, 6.5);
+      const p = new Particle(x, y, Math.cos(angle)*speed, Math.sin(angle)*speed, rand(1.6, 2.8), 'spark');
+      p.hue = baseHue + rand(-20, 20);
+      particles.push(p);
+    }
+  }
+
+  function spawnSerpentines(){
+    const wrap = document.getElementById('bananaWrap');
+    const rect = wrap.getBoundingClientRect();
+    const startX = rect.left + rect.width*0.72;
+    const startY = rect.top + rect.height*0.38;
+    for(let i=0; i<5; i++){
+      const s = document.createElement('div');
+      s.className = 'serpentine';
+      s.style.left = (startX + i*6) + 'px';
+      s.style.top  = (startY - i*3) + 'px';
+      s.style.transform = `translate(${Math.random()*40}px, ${-Math.random()*40}px)`;
+      s.style.animationDelay = (i*0.05) + 's';
+      hero.appendChild(s);
+      setTimeout(()=>s.remove(), 1600);
+    }
+  }
+
+  let last = performance.now();
+  function loop(t){
+    const dt = Math.min(0.033, (t - last) / 1000);
+    last = t;
+    ctx.clearRect(0,0,W,H);
+    particles = particles.filter(p => { const alive = p.step(dt); p.draw(ctx); return alive; });
+    rockets   = rockets.filter(r => { const alive = r.step(dt); r.draw(ctx); return alive; });
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  setTimeout(()=>{
+    burstConfetti(W*0.5, H*0.45, 160);
+    for(let i=0;i<5;i++) rockets.push(new Rocket(rand(W*0.2, W*0.8)));
+  }, 450);
+
+  hero.addEventListener('click', (e)=>{
+    const rect = hero.getBoundingClientRect();
+    burstConfetti(e.clientX - rect.left, e.clientY - rect.top, 140);
+  });
+
+  document.getElementById('btnConfetti').addEventListener('click', ()=>{
+    burstConfetti(W*0.5, H*0.45, 180);
+  });
+  document.getElementById('btnFireworks').addEventListener('click', ()=>{
+    for(let i=0;i<7;i++) rockets.push(new Rocket(rand(W*0.2, W*0.8)));
+  });
+})();
+</script>
+</body>
+</html>
